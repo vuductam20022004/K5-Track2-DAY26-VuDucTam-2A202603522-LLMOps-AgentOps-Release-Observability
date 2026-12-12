@@ -1,0 +1,26 @@
+﻿{
+  "name": "logix-ops-triage",
+  "versions": [
+    {
+      "version": 1,
+      "digest": "sha256:417e8368e80dc27a",
+      "bundle_path": "release/bundles/v1.yaml",
+      "model": "logix-mini",
+      "commit_message": "v1 baseline production",
+      "created_at": "2026-12-12T07:27:27+00:00",
+      "langfuse_version": 1
+    }
+  ],
+  "labels": {
+    "production": 1
+  },
+  "label_history": [
+    {
+      "label": "production",
+      "from": null,
+      "to": 1,
+      "at": "2026-12-12T07:27:28+00:00",
+      "reason": "bootstrap"
+    }
+  ]
+}

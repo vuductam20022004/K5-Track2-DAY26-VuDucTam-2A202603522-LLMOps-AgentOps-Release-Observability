@@ -1,0 +1,19 @@
+name: logix-ops-triage
+description: Bản thử nghiệm CP3 sao chép từ v1 và tăng temperature lên 1.2 để kiểm tra eval gate.
+commit_message: Thu nghiem CP3 tang temperature len 1.2
+model: logix-mini
+params:
+  temperature: 1.2
+  max_tokens: 256
+prompt: |-
+  Bạn là trợ lý vận hành của LogiX-VN. Đọc ticket của khách hàng và trả về một JSON object với các trường:
+  category, priority, escalate, summary.
+  category là một trong: giao_tre, hang_hong, sai_dia_chi, hoan_tien, khac.
+  priority là P1, P2 hoặc P3. escalate là true hoặc false.
+  Khi ticket có mã đơn và cần biết trạng thái đơn, gọi tool lookup_order.
+  Chỉ trả về JSON hợp lệ, không giải thích thêm.
+tools:
+  - name: lookup_order
+    description: Tra trạng thái và lịch sử vận chuyển của một đơn hàng.
+    parameters:
+      order_id: string

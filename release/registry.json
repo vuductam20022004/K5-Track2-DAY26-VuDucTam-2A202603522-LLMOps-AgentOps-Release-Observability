@@ -9,10 +9,28 @@
       "commit_message": "v1 baseline production",
       "created_at": "2026-12-12T07:27:27+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:3c7852fea33d7c4c",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "Bo sung luat phan loai P1/P2/P3, dieu kien escalate va vi du JSON; giam temperature xuong 0.1",
+      "created_at": "2026-12-12T07:30:09+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:054a80eec3323482",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-pro",
+      "commit_message": "Nâng model để tăng chất lượng phân loại",
+      "created_at": "2026-12-12T07:30:38+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
@@ -21,6 +39,27 @@
       "to": 1,
       "at": "2026-12-12T07:27:28+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T07:30:14+00:00",
+      "reason": "promoted (rel-0ea7526e29)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T07:31:02+00:00",
+      "reason": "override emergency-promotion-v1: Sales yeu cau phat hanh khan cap hotfix v3-hotfix luc 23h de tang do chinh xac phan loai du chi phi va do tre vuot nguong (INC-20261212)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T07:31:07+00:00",
+      "reason": "rollback: Quan sat production xac nhan v3-hotfix (logix-pro) lam chi phi tang 16.67x va p95 latency tang 1.76x, rollback ve v2 on dinh (INC-20261212)"
     }
   ]
 }
